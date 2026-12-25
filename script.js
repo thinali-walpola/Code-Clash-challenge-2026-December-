@@ -1,6 +1,5 @@
 
 const documentInput = document.getElementById("document");
-const uploadArea = document.getElementById("uploadArea");
 const preview = document.getElementById("preview");
 const previewContainer = document.getElementById("previewContainer");
 const analyzeBtn = document.getElementById("analyzeBtn");
@@ -13,6 +12,7 @@ const errorBox = document.getElementById("error");
 let selectedImage = null;
 let imageBase64 = null;
 
+// Handle image selection
 documentInput.addEventListener("change", () => {
   const file = documentInput.files[0];
 
@@ -21,14 +21,20 @@ documentInput.addEventListener("change", () => {
 
   if (!file) return;
 
-  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-    showError("Please choose a JPG, PNG or WebP image.");
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    showError("Please upload JPG, PNG or WebP.");
     documentInput.value = "";
     return;
   }
 
   if (file.size > 3 * 1024 * 1024) {
-    showError("Image is too large. Maximum size is 3 MB.");
+    showError("Maximum image size is 3 MB.");
     documentInput.value = "";
     return;
   }
@@ -39,47 +45,50 @@ documentInput.addEventListener("change", () => {
 
   reader.onload = () => {
     imageBase64 = reader.result.split(",")[1];
+
     preview.src = reader.result;
     previewContainer.classList.remove("hidden");
-    uploadArea.classList.add("hidden");
     analyzeBtn.disabled = false;
-  };
-
-  reader.onerror = () => {
-    showError("Could not read the image.");
   };
 
   reader.readAsDataURL(file);
 });
 
+// Remove selected image
 document.getElementById("removeImage").addEventListener("click", () => {
   selectedImage = null;
   imageBase64 = null;
+
   documentInput.value = "";
+  preview.src = "";
 
   previewContainer.classList.add("hidden");
-  uploadArea.classList.remove("hidden");
   analyzeBtn.disabled = true;
   resultSection.classList.add("hidden");
 });
 
+// Send image to Gemini through backend
 analyzeBtn.addEventListener("click", async () => {
+
   if (!selectedImage || !imageBase64) {
-    showError("Please upload a document first.");
+    showError("Please select a document.");
     return;
   }
 
-  loading.classList.remove("hidden");
-  resultSection.classList.add("hidden");
-  errorBox.classList.add("hidden");
   analyzeBtn.disabled = true;
+  loading.classList.remove("hidden");
+  errorBox.classList.add("hidden");
+  resultSection.classList.add("hidden");
 
   try {
+
     const response = await fetch("/api/explain", {
       method: "POST",
+
       headers: {
         "Content-Type": "application/json"
       },
+
       body: JSON.stringify({
         image: imageBase64,
         mimeType: selectedImage.type,
@@ -90,28 +99,34 @@ analyzeBtn.addEventListener("click", async () => {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Analysis failed.");
+      throw new Error(data.error || "Something went wrong.");
     }
 
     explanation.textContent = data.explanation;
+
     resultSection.classList.remove("hidden");
 
     resultSection.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+      behavior: "smooth"
     });
 
   } catch (error) {
+
     showError(error.message);
+
   } finally {
+
     loading.classList.add("hidden");
     analyzeBtn.disabled = false;
+
   }
 });
 
+// Text-to-speech
 document.getElementById("speakBtn").addEventListener("click", () => {
+
   if (!("speechSynthesis" in window)) {
-    showError("Voice playback is not supported in this browser.");
+    showError("Voice is not supported in this browser.");
     return;
   }
 
@@ -121,7 +136,7 @@ document.getElementById("speakBtn").addEventListener("click", () => {
     explanation.textContent
   );
 
-  const voices = {
+  const voiceLanguages = {
     "simple Hindi": "hi-IN",
     "simple Tamil": "ta-IN",
     "simple Bengali": "bn-IN",
@@ -129,13 +144,15 @@ document.getElementById("speakBtn").addEventListener("click", () => {
     "simple English": "en-IN"
   };
 
-  utterance.lang = voices[language.value] || "hi-IN";
+  utterance.lang = voiceLanguages[language.value];
   utterance.rate = 0.9;
 
   speechSynthesis.speak(utterance);
 });
 
+// Display errors safely
 function showError(message) {
   errorBox.textContent = message;
   errorBox.classList.remove("hidden");
 }
+

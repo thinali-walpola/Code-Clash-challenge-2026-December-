@@ -4,114 +4,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10172a">
-  <title>BharatDoc AI | Understand Every Document</title>
+  <title>BharatDoc AI</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+
   <header class="navbar">
-    <a class="brand" href="#">
-      <span class="brand-icon">B</span>
-      BharatDoc <span class="ai">AI</span>
-    </a>
-    <span class="status">● AI Assistant</span>
+    <h2>BharatDoc <span>AI</span></h2>
+    <p>Document Assistant</p>
   </header>
 
   <main class="container">
+
     <section class="hero">
-      <span class="eyebrow">YOUR DOCUMENT. YOUR LANGUAGE.</span>
       <h1>Government documents,<br>
         <span>made simple.</span>
       </h1>
-      <p>
-        Upload a document. Understand what it says.
-        Get clear explanations in your language.
-      </p>
+      <p>Understand documents in your own language using AI.</p>
     </section>
 
     <section class="workspace">
-      <div class="section-heading">
-        <h2>Understand your document</h2>
-        <p>Upload a clear photo of your document.</p>
-      </div>
 
-      <label for="document" class="upload-area" id="uploadArea">
-        <div class="upload-icon">↑</div>
-        <strong>Choose your document</strong>
-        <span>Tap here to upload JPG, PNG or WebP</span>
-        <small>Maximum size: 3 MB</small>
-        <input
-          type="file"
-          id="document"
-          accept="image/jpeg,image/png,image/webp"
-          hidden
-        >
+      <h2>Upload your document</h2>
+
+      <label class="upload-area" for="document">
+        <span>📄</span>
+        <strong>Choose a document image</strong>
+        <small>JPG, PNG or WebP · Maximum 3 MB</small>
       </label>
 
-      <div id="previewContainer" class="preview-container hidden">
-        <img id="preview" alt="Uploaded document preview">
-        <button id="removeImage" class="remove-btn" type="button">
-          Remove document
-        </button>
+      <input
+        type="file"
+        id="document"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+      >
+
+      <div id="previewContainer" class="hidden">
+        <img id="preview" alt="Document preview">
+        <button id="removeImage" type="button">Remove image</button>
       </div>
 
       <div class="language-section">
         <label for="language">Choose your language</label>
+
         <select id="language">
-          <option value="simple Hindi">हिन्दी (Hindi)</option>
-          <option value="simple Tamil">தமிழ் (Tamil)</option>
-          <option value="simple Bengali">বাংলা (Bengali)</option>
-          <option value="simple Marathi">मराठी (Marathi)</option>
+          <option value="simple Hindi">हिन्दी</option>
+          <option value="simple Tamil">தமிழ்</option>
+          <option value="simple Bengali">বাংলা</option>
+          <option value="simple Marathi">मराठी</option>
           <option value="simple English">English</option>
         </select>
       </div>
 
-      <button id="analyzeBtn" class="primary-btn" disabled>
+      <button id="analyzeBtn" disabled>
         ✨ Explain my document
       </button>
 
-      <p class="privacy-note">
-        Your document is processed for this request.
-        Avoid uploading documents containing sensitive
-        personal information.
-      </p>
-
-      <div id="loading" class="loading hidden">
-        <div class="spinner"></div>
-        <p>Reading and understanding your document...</p>
+      <div id="loading" class="hidden">
+        <p>AI is reading your document...</p>
       </div>
 
-      <section id="resultSection" class="result hidden">
-        <div class="result-heading">
-          <div>
-            <span class="eyebrow">YOUR AI EXPLANATION</span>
-            <h2>Here's what your document says</h2>
-          </div>
-          <button id="speakBtn" class="speak-btn" type="button">
-            🔊 Listen
-          </button>
-        </div>
+      <div id="error" class="hidden"></div>
 
-        <div id="explanation" class="explanation"></div>
+      <section id="resultSection" class="hidden">
+        <h2>Document explanation</h2>
+
+        <div id="explanation"></div>
+
+        <button id="speakBtn" type="button">
+          🔊 Listen to explanation
+        </button>
 
         <p class="disclaimer">
-          AI-generated explanation. Please check important
-          decisions against the original document and
-          relevant official sources.
+          AI-generated explanation. Always verify important
+          information using official sources.
         </p>
       </section>
 
-      <div id="error" class="error hidden"></div>
     </section>
 
-    <footer>
-      <strong>BharatDoc AI</strong>
-      <p>Making information accessible to everyone.</p>
-      <small>Built for AI for Bharat · Hack4Hack</small>
-    </footer>
   </main>
 
   <script src="script.js"></script>
 </body>
 </html>
+

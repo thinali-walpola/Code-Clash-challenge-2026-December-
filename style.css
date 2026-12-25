@@ -1,0 +1,173 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.navbar {
+  background: #10172a;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar span {
+  color: #fbbf24;
+}
+
+.container {
+  width: min(680px, 92%);
+  margin: 55px auto;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 7vw, 46px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #d97706;
+}
+
+.hero p {
+  color: #667085;
+  line-height: 1.6;
+}
+
+.workspace {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #0000000c;
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 15px;
+  border: 2px dashed #cbd5e1;
+  background: #f8fafc;
+  border-radius: 12px;
+  margin: 20px 0;
+  cursor: pointer;
+}
+
+.upload-area span {
+  font-size: 32px;
+}
+
+.upload-area small {
+  color: #667085;
+}
+
+#preview {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  margin: 15px auto;
+  border-radius: 10px;
+}
+
+.language-section {
+  margin: 25px 0;
+}
+
+.language-section label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #d97706;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#analyzeBtn {
+  width: 100%;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#resultSection {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #e5e7eb;
+}
+
+#explanation {
+  margin: 20px 0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#loading {
+  padding: 25px;
+  text-align: center;
+  color: #d97706;
+}
+
+#error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: #92400e;
+  background: #fffbeb;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 500px) {
+  .workspace {
+    padding: 20px;
+  }
+
+  .container {
+    margin: 35px auto;
+  }
+}
