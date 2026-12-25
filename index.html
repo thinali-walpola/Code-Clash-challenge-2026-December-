@@ -1,11 +1,117 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172a">
+  <title>BharatDoc AI | Understand Every Document</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+  <header class="navbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">B</span>
+      BharatDoc <span class="ai">AI</span>
+    </a>
+    <span class="status">● AI Assistant</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">YOUR DOCUMENT. YOUR LANGUAGE.</span>
+      <h1>Government documents,<br>
+        <span>made simple.</span>
+      </h1>
+      <p>
+        Upload a document. Understand what it says.
+        Get clear explanations in your language.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <h2>Understand your document</h2>
+        <p>Upload a clear photo of your document.</p>
+      </div>
+
+      <label for="document" class="upload-area" id="uploadArea">
+        <div class="upload-icon">↑</div>
+        <strong>Choose your document</strong>
+        <span>Tap here to upload JPG, PNG or WebP</span>
+        <small>Maximum size: 3 MB</small>
+        <input
+          type="file"
+          id="document"
+          accept="image/jpeg,image/png,image/webp"
+          hidden
+        >
+      </label>
+
+      <div id="previewContainer" class="preview-container hidden">
+        <img id="preview" alt="Uploaded document preview">
+        <button id="removeImage" class="remove-btn" type="button">
+          Remove document
+        </button>
+      </div>
+
+      <div class="language-section">
+        <label for="language">Choose your language</label>
+        <select id="language">
+          <option value="simple Hindi">हिन्दी (Hindi)</option>
+          <option value="simple Tamil">தமிழ் (Tamil)</option>
+          <option value="simple Bengali">বাংলা (Bengali)</option>
+          <option value="simple Marathi">मराठी (Marathi)</option>
+          <option value="simple English">English</option>
+        </select>
+      </div>
+
+      <button id="analyzeBtn" class="primary-btn" disabled>
+        ✨ Explain my document
+      </button>
+
+      <p class="privacy-note">
+        Your document is processed for this request.
+        Avoid uploading documents containing sensitive
+        personal information.
+      </p>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Reading and understanding your document...</p>
+      </div>
+
+      <section id="resultSection" class="result hidden">
+        <div class="result-heading">
+          <div>
+            <span class="eyebrow">YOUR AI EXPLANATION</span>
+            <h2>Here's what your document says</h2>
+          </div>
+          <button id="speakBtn" class="speak-btn" type="button">
+            🔊 Listen
+          </button>
+        </div>
+
+        <div id="explanation" class="explanation"></div>
+
+        <p class="disclaimer">
+          AI-generated explanation. Please check important
+          decisions against the original document and
+          relevant official sources.
+        </p>
+      </section>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <footer>
+      <strong>BharatDoc AI</strong>
+      <p>Making information accessible to everyone.</p>
+      <small>Built for AI for Bharat · Hack4Hack</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
